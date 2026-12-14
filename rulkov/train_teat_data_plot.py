@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 train_df = pd.read_excel(
     "Rulkov_neuron_data_standardized.xlsx",
-    sheet_name="Training Data"
+    sheet_name="Training Set"
 )
 
 plt.figure(figsize=(5, 4))
@@ -21,3 +21,4 @@ plt.tick_params(axis="both", labelsize=16)
 
 plt.tight_layout()
 plt.show()
+
