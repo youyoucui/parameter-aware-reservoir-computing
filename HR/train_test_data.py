@@ -11,12 +11,12 @@ def fun_hr(n_points, npd, dt, a, b, c, d, s, x_r, r, I_ext):
     y = np.zeros(n_points)
     z = np.zeros(n_points)
 
-    # Initial conditions
+    
     x[0] = np.random.rand() * 0.1
     y[0] = np.random.rand() * 0.1
     z[0] = np.random.rand() * 0.1
 
-    # Euler integration
+   
     for t in range(n_points - 1):
         dx = (
             y[t]
