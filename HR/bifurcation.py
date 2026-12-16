@@ -4,14 +4,13 @@ import time
 import pickle
 import matplotlib.pyplot as plt
 
-# ===================== Plot settings =====================
+
 plt.rcParams["font.sans-serif"] = ["Arial"]
 plt.rcParams["axes.unicode_minus"] = False
 
-# ===================== ESN section =====================
+
 print("Starting ESN computation...")
 
-# Load the data
 train_df = pd.read_excel(
     "hr_neuron_data_standardized.xlsx",
     sheet_name="Training Set (Standardized)"
@@ -23,7 +22,7 @@ traindata = train_df[
 
 df = pd.read_excel("normalization_params.xlsx")
 
-# Extract the standardization parameters
+
 x_mean = df["x.mean"].iloc[0]
 x_scale = df["x.scale"].iloc[0]
 y_mean = df["y.mean"].iloc[0]
@@ -142,7 +141,7 @@ idx = np.random.permutation(X.shape[1])
 X = X[:, idx]
 Yt = Yt[:, idx]
 
-# Train the output weights
+
 X_T = X.T
 Wout = (
     Yt
@@ -220,15 +219,15 @@ for k in range(n_I):
     transient_remove = 5000
     stable_data = Y[:, transient_remove:]
 
-    # Convert the normalized predictions to physical values
+
     XY = Y[0, :] * x_scale + x_mean
     predicted_bif.append(stable_data.flatten())
 
-    # Save the predicted x values
+
     x_predictions.append({
         "I_ext": I_values[k],
-        "x_predicted": XY,  # Complete predicted x sequence
-        "x_stable": XY[transient_remove:]  # Predicted x after transients
+        "x_predicted": XY, 
+        "x_stable": XY[transient_remove:]  
     })
 
     sig = XY[transient_remove:]
@@ -259,7 +258,7 @@ for i, isi_list in enumerate(isi_values):
 
 print("ESN computation complete.")
 
-# Save the ESN prediction results
+
 esn_results = {
     "I_scatter_esn": I_scatter_esn,
     "ISI_scatter_esn": ISI_scatter_esn,
