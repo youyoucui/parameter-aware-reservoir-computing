@@ -36,14 +36,14 @@ def fun_hr(n_points, npd, dt, a, b, c, d, s, x_r, r, I_ext):
 
 
 # =================== Parameter settings ===================
-train_size = 500000       # Number of training samples per group
-test_size = 100000        # Number of test samples per group
-npd = 2000000             # Number of transient steps
+train_size = 500000      
+test_size = 100000       
+npd = 2000000             
 n_points = npd + train_size + test_size
 dt = 0.001
-downsample_step = 100     # Downsampling step
+downsample_step = 100    
 
-# Four parameter sets corresponding to different firing modes
+
 params_list = [
     (1.0, 3.0, 1.0, 5.0, 4.0, -1.6, 0.006, 3.6),
     (1.0, 3.0, 1.0, 5.0, 4.0, -1.6, 0.006, 3.1),
@@ -63,7 +63,7 @@ for i, params in enumerate(params_list, start=1):
         f"I_ext = {params[7]}"
     )
 
-    # Generate the complete sequence
+  
     x, y, z = fun_hr(
         n_points + 1,
         npd,
@@ -71,24 +71,24 @@ for i, params in enumerate(params_list, start=1):
         *params
     )
 
-    # Downsampling
+    
     x = x[::downsample_step]
     y = y[::downsample_step]
     z = z[::downsample_step]
     I_ext = np.full_like(x, params[7])
 
-    # Target values at the next time step
+   
     x_next = x[1:]
     y_next = y[1:]
     z_next = z[1:]
 
-    # Input values at the current time step
+  
     x_current = x[:-1]
     y_current = y[:-1]
     z_current = z[:-1]
     I_current = I_ext[:-1]
 
-    # Create the DataFrame
+  
     df = pd.DataFrame({
         "x_current": x_current,
         "y_current": y_current,
@@ -99,7 +99,7 @@ for i, params in enumerate(params_list, start=1):
         "z_next": z_next,
     })
 
-    # Split into training and test sets
+   
     df_train = df.iloc[
         :train_size // downsample_step
     ]
@@ -129,7 +129,7 @@ scaler_x = StandardScaler()
 scaler_y = StandardScaler()
 scaler_z = StandardScaler()
 
-# Fit the scalers using the training set
+
 scaler_x.fit(train_df[["x_current"]].values)
 scaler_y.fit(train_df[["y_current"]].values)
 scaler_z.fit(train_df[["z_current"]].values)
@@ -148,7 +148,7 @@ norm_params_df.to_excel(
     index=False
 )
 
-# Standardize the training set
+
 train_df["x_current"] = scaler_x.transform(
     train_df[["x_current"]].values
 )
@@ -169,7 +169,7 @@ train_df["z_next"] = scaler_z.transform(
     train_df[["z_next"]].values
 )
 
-# Standardize the test set using training-set statistics
+
 test_df["x_current"] = scaler_x.transform(
     test_df[["x_current"]].values
 )
